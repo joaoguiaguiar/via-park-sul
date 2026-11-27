@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Via Park Sul</title>
+<style>
+:root{--bg:#e9ebef;--app:#f7f8fa;--card:#fff;--bd:#e6e8ec;--tx:#0f1115;--mu:#6b7280;--blue:#1f6fe5;--gr:#1e7b3a;--rd:#d32f2f;--or:#e8590c;--orbg:#fde8d8;--chip:#eceef1;--bk:#111;--ol:#f08a24;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050607;--app:#16181c;--card:#1e2126;--bd:#2c3037;--tx:#f2f3f5;--mu:#9aa1ad;--blue:#5b9bff;--gr:#3fb765;--rd:#ef5350;--orbg:#3a2417;--chip:#2a2e35}}
+:root[data-theme="dark"]{--bg:#050607;--app:#16181c;--card:#1e2126;--bd:#2c3037;--tx:#f2f3f5;--mu:#9aa1ad;--blue:#5b9bff;--gr:#3fb765;--rd:#ef5350;--orbg:#3a2417;--chip:#2a2e35}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);display:block;min-width:320px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bk);z-index:10}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.app{width:100%;max-width:none;min-height:100vh;min-height:100dvh;background:var(--app);position:relative;padding-bottom:84px}
+.app.lg{width:100%;max-width:none;min-height:100vh;background:var(--app);padding:0}
+header{background:var(--bk);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.09em;font-size:18px}
+.ib{background:none;border:0;color:#fff;padding:4px}
+main{padding:16px 14px}
+.greet{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:0 4px}
+h1{font-size:30px;font-weight:800;margin:0;letter-spacing:-.02em}
+.role{color:var(--mu);font-size:18px;margin-top:2px}
+.chip{display:flex;gap:6px;align-items:center;background:var(--chip);border-radius:20px;padding:8px 12px;font-size:13px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kpi{display:flex;align-items:center;gap:12px;padding:0 14px;height:80px}
+.kpi b{display:block;font-size:21px;font-weight:800;white-space:nowrap}
+.kpi span{color:var(--mu);font-size:15px}
+.panel{margin-top:12px;padding:16px}
+.row{display:flex;justify-content:space-between;align-items:center}
+h2{font-size:19px;margin:0;font-weight:700}
+h3{font-size:20px;font-weight:800;margin:20px 4px 10px}
+h3.r{display:flex;justify-content:space-between;align-items:center;font-size:18px}
+.lk{background:none;border:0;color:var(--blue);font-size:14px;font-weight:500}
+select{font:inherit;font-size:15px;color:var(--tx);background:var(--chip);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
+.leg{display:flex;gap:22px;margin-top:12px;color:var(--mu);font-size:14px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px}
+.chart{display:flex;margin-top:14px}
+.y{display:flex;flex-direction:column;justify-content:space-between;height:150px;width:44px;font-size:12px;color:var(--mu);text-align:right;padding-right:8px}
+.y span{transform:translateY(-50%)}.y span:last-child{transform:translateY(50%)}
+.plot{flex:1;min-width:0}
+.bars{height:150px;display:flex;align-items:flex-end;border-bottom:1px solid var(--bd);background:repeating-linear-gradient(to bottom,transparent 0 36.5px,var(--bd) 36.5px 37.5px)}
+.g{flex:1;display:flex;justify-content:center;align-items:flex-end;gap:3px}
+.g div{width:min(18px,40%);border-radius:2px 2px 0 0;transition:height .35s}
+.x{display:flex;margin-top:6px}.x span{flex:1;text-align:center;font-size:14px;color:var(--mu)}
+.q{display:grid;gap:8px}.q3{grid-template-columns:repeat(3,1fr)}.q2{grid-template-columns:1fr 1fr}
+.q button{background:var(--card);border:1px solid var(--bd);border-radius:12px;height:84px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px}
+.q3 button{flex-direction:column}
+.q2 button{height:62px;font-size:14px;justify-content:flex-start;padding:0 16px;gap:14px}
+.bill{background:#111;color:#fff;border-radius:12px;padding:14px 16px;margin-top:14px;border:1px solid #222}
+.bill b{font-size:34px;font-weight:800}
+.bill .row{align-items:flex-end}
+.pont{background:#1e7b3a;border-radius:6px;padding:9px 12px;margin-top:10px;font-size:15px}
+.wide{width:100%;margin-top:8px;height:46px;border-radius:10px;background:var(--card);border:1px solid var(--bd);display:flex;gap:10px;align-items:center;justify-content:center;font-weight:600}
+.item{display:flex;align-items:center;gap:12px;padding:14px 16px;width:100%;background:none;border:0;text-align:left}
+.item div{flex:1;min-width:0}.item strong{display:block;font-size:15px}.item small{color:var(--mu);font-size:13px;display:block}
+.badge{background:var(--orbg);color:var(--or);border-radius:20px;padding:7px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+nav{position:fixed;bottom:0;left:0;transform:none;width:100%;max-width:none;background:var(--bk);display:flex;padding:12px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:6}
+nav button{flex:1;background:none;border:0;color:#9ca3af;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px}
+nav button.on{color:#fff;font-weight:700}
+/* login */
+.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:56px 24px 28px;color:#fff;background:radial-gradient(120% 60% at 50% 0,#1d1d20,#0b0b0c 70%)}
+.login .t{font-size:30px;letter-spacing:.14em;font-weight:600;margin-top:14px}
+.login .s{color:#cfd2d8;margin:6px 0 28px}
+.lc{width:100%;background:#17181b;border:1px solid #2a2c31;border-radius:16px;padding:20px}
+.lc h2{font-size:26px}.lc p{margin:4px 0 16px;color:#cfd2d8}
+.f{display:flex;align-items:center;gap:10px;border:1px solid #3a3d44;border-radius:10px;padding:0 12px;height:48px;margin-bottom:12px;color:#9aa1ad}
+.f input{flex:1;min-width:0;background:none;border:0;color:#fff;font:inherit;height:100%}
+.f input::placeholder{color:#9aa1ad}
+.fg{background:none;border:0;color:#fff;text-decoration:underline;font-size:14px;padding:0}
+.go{width:100%;height:50px;border-radius:10px;border:0;background:#fff;color:#111;font-size:18px;font-weight:700;margin-top:16px}
+.demo{display:flex;gap:10px;margin-top:12px}.demo button{flex:1;height:38px;border-radius:8px;border:1px solid #3a3d44;background:none;color:#cfd2d8;font-size:13px}
+.foot{margin-top:auto;padding-top:28px;text-align:center;color:#cfd2d8;font-size:14px}
+.err{color:#ff8a80;font-size:13px;min-height:18px;margin:6px 0 0}
+.av{width:84px;height:84px;border-radius:50%;background:var(--bk);color:#fff;display:flex;align-items:center;justify-content:center;margin:20px auto 10px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;white-space:nowrap}
+.toast.s{opacity:1}
+label{font-size:14px;color:var(--mu)}
+.in{display:block;width:100%;margin:6px 0 14px;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--app);color:var(--tx);font:inherit}
+.qr{display:grid;grid-template-columns:repeat(21,1fr);grid-auto-rows:1fr;width:200px;height:200px;margin:16px auto;padding:10px;background:#fff;border-radius:12px}
+.card .item+.item{border-top:1px solid var(--bd)}
+.ctt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc{padding:16px 10px;text-align:center}
+
+/* Layout responsivo: web ocupa toda a janela; mobile mantém navegação confortável. */
+@media (min-width: 700px){
+  header{padding:18px clamp(24px,4vw,64px)}
+  main{padding:clamp(22px,3vw,48px) clamp(24px,4vw,64px);width:100%;max-width:none;margin:0}
+  .greet{padding:0 6px}
+  h1{font-size:clamp(30px,2.5vw,42px)}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+  .panel{margin-top:18px;padding:clamp(18px,2vw,28px)}
+  .q{gap:12px}
+  .q3{grid-template-columns:repeat(3,minmax(150px,1fr))}
+  .q2{grid-template-columns:repeat(2,minmax(220px,1fr))}
+  .card{border-radius:16px}
+  .ctt{grid-template-columns:repeat(4,minmax(0,1fr))}
+  nav{justify-content:center;padding:12px 24px calc(10px + env(safe-area-inset-bottom,0px))}
+  nav button{max-width:190px;font-size:14px}
+  .login{width:100%;padding:clamp(32px,5vh,64px) 24px 28px}
+  .lc{width:min(100%,520px)}
+}
+@media (min-width: 1200px){
+  main{padding-left:clamp(48px,5vw,100px);padding-right:clamp(48px,5vw,100px)}
+  .kpi{height:96px}
+}
+@media (max-width: 699px){
+  .app,.app.lg{width:100%;max-width:none}
+  main{padding:16px 14px}
+  nav{left:0;transform:none;width:100%;max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="app lg" id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<div class="toast" id="toast"></div>
+
+<script>
+const P={
+bld:'<path d="M4 21V5l8-3v19M12 8l8 3v10M3 21h18M8 8h1M8 12h1M8 16h1"/>',
+coin:'<ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v5c0 1.7 2.7 3 6 3s6-1.3 6-3V6M3 11v5c0 1.7 2.7 3 6 3M15 12c3.3 0 6 1.3 6 3v3c0 1.7-2.7 3-6 3s-6-1.3-6-3v-3"/>',
+bars:'<path d="M5 21v-6M12 21V9M19 21V4" stroke-width="3.2"/>',
+trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+users:'<circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/>',
+doc:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h4"/>',
+mega:'<path d="M3 10v4h4l7 4V6L7 10zM17 9a4 4 0 010 6"/>',
+tool:'<path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>',
+fold:'<path d="M3 6a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0012 3z"/>',
+bell:'<path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 003.4 0"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/>',
+chev:'<path d="M9 6l6 6-6 6"/>',arr:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+rec:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6M9 16h4"/>',
+fin:'<path d="M4 21V10h5v11M10 21V3h5v18M16 21v-7h5v7"/>',
+out:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>'};
+const ic=(k,c='currentColor',s=30)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;
+const logo=(h,cut='#111')=>`<svg width="${h*.84}" height="${h}" viewBox="0 0 160 190" fill="#fff"><polygon points="12,126 12,62 26,54 46,54 46,126"/><polygon points="44,126 44,24 74,4 74,126"/><polygon points="78,8 112,26 112,126 78,126"/><polygon points="98,126 98,64 114,54 148,64 148,126" stroke="${cut}" stroke-width="4"/><path d="M60 40V126M92 36V126" stroke="${cut}" stroke-width="3"/><path d="M12 130C60 132 120 128 150 142C158 146 156 150 148 154C115 172 60 180 2 186C55 170 100 154 112 146C84 140 44 136 12 130Z"/></svg>`;
+const app=document.getElementById('app');
+let role=null,tab='home',eye=false,sub=null;
+
+/* ---------- LOGIN ---------- */
+function loginView(){
+ app.className='app lg';
+ app.innerHTML=`<div class="login">${logo(92,'#0b0b0c')}<div class="t">VIA PARK SUL</div><div class="s">Seu condomínio conectado</div>
+ <div class="lc"><h2>Bem-vindo</h2><p>Acesse seu condomínio</p>
+ <label class="f">${ic('mail','#9aa1ad',22)}<input id="em" type="email" placeholder="E-mail" autocomplete="username"></label>
+ <label class="f">${ic('lock','#9aa1ad',22)}<input id="pw" type="${eye?'text':'password'}" placeholder="Senha" autocomplete="current-password"><button class="ib" id="eye" aria-label="Mostrar senha" style="color:#9aa1ad">${ic('eye','currentColor',22)}</button></label>
+ <button class="fg" data-t="Enviamos um link de recuperação (demonstração)">Esqueci minha senha</button>
+ <label style="display:flex;gap:8px;align-items:center;color:#cfd2d8;font-size:13px;margin:12px 0 0"><input id="rm" type="checkbox" ${remembered()?'checked':''}> Lembrar meu e-mail neste aparelho</label>
+ <div style="display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:13px;color:#cfd2d8;margin-top:12px"><label style="display:flex;gap:8px;align-items:center;color:#cfd2d8;font-size:13px"><input id="ac" type="checkbox" ${acc||accDraft?'checked':''}> Li e aceito os</label><button class="fg" data-act="terms0" style="font-size:13px">Termos de Uso e a Política de Privacidade</button></div>
+ <p class="err" id="err"></p>
+ <button class="go" id="go">Entrar</button>
+ <div class="demo"><button data-r="sindico">Demo: síndico</button><button data-r="morador">Demo: morador</button><button data-r="conselho">Demo: conselho</button></div></div>
+ <div class="foot">Acesso para moradores<br>e administração.</div></div>`;
+ const em=document.getElementById('em'),pw=document.getElementById('pw');em.value=remembered();
+ document.getElementById('eye').onclick=()=>{pw.type=pw.type==='password'?'text':'password'};
+ const enter=()=>{
+  if(!em.value.includes('@')||!pw.value){document.getElementById('err').textContent='Informe e-mail e senha válidos.';return}
+  if(!document.getElementById('ac').checked){document.getElementById('err').textContent='Aceite os Termos de Uso para continuar.';return}try{document.getElementById('rm').checked?localStorage.setItem('vps_email',em.value.trim()):localStorage.removeItem('vps_email')}catch(e){}acc=true;start(/sindic|rafael|admin/i.test(em.value)?'sindico':/conselh|gustavo/i.test(em.value)?'conselho':'morador')};
+ document.getElementById('go').onclick=enter;
+ pw.onkeydown=e=>{if(e.key==='Enter')enter()};
+}
+function start(r){role=r;tab='home';sub=null;home()}
+
+/* ---------- SHELL ---------- */
+const TABS={sindico:[['home','Início','home'],['fin','Financeiro','fin'],['occ','Ocorrências','tool'],['perf','Perfil','user']],
+ conselho:[['home','Início','home'],['fat','Faturas','doc'],['cons','Conselho','fin'],['perf','Perfil','user']],
+ morador:[['home','Início','home'],['fat','Faturas','doc'],['occ','Ocorrências','tool'],['perf','Perfil','user']]};
+function shell(body){
+ app.className='app';
+ app.innerHTML=`<header><div class="brand">${logo(36)}VIA PARK SUL</div><button class="ib" aria-label="Mensagens" ${role==='sindico'?'data-v="mor"':'data-v="msg"'} style="position:relative">${ic('bell','#fff',26)}${unreadM()?'<i style="position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#ff5252"></i>':''}</button></header>
+ <main>${body}</main>
+ <nav>${TABS[role].map(t=>`<button data-go="${t[0]}" class="${t[0]===tab?'on':''}">${ic(t[2],'currentColor',28)}${t[1]}</button>`).join('')}</nav>`;
+}
+function home(){
+ if(tab==='perf')return profile();
+ if(sub)return subView();
+ if(tab==='occ')return occList();
+ if(tab==='fat'&&role!=='sindico')return invoice();
+ if(tab==='fin'&&role!=='morador')return finance();
+ if(tab==='cons'&&role==='conselho')return council();
+ if(tab!=='home'){const n=TABS[role].find(t=>t[0]===tab)[1];toast(n+' (demonstração)');tab='home'}
+ role==='sindico'?syndic():resident();
+}
+const greet=(n,s)=>`<div class="greet"><div><h1>Olá, ${n}</h1><div class="role">${s}</div></div><div class="chip">${ic('info','currentColor',16)}Demonstração</div></div>`;
+const quick=(a,cls)=>`<div class="q ${cls}">${a.map(i=>`<button ${i[3]?`data-v="${i[3]}"`:`data-t="Abrindo ${i[0]}"`}>${ic(i[1],i[2],cls==='q3'?30:32)}${i[0]}</button>`).join('')}</div>`;
+const B='var(--blue)',O='var(--ol)',G='var(--gr)',T='var(--tx)';
+
+/* ---------- SÍNDICO ---------- */
+const data={Semestre:[['Jan',1040,600],['Fev',910,650],['Mar',1040,600],['Abr',1040,700],['Mai',910,600],['Jun',1040,650]],Trimestre:[['Abr',1040,700],['Mai',910,600],['Jun',1040,650]]};
+function syndic(){
+ const k=[['bld',B,'9','Unidades'],['coin',G,brl(sum('c')),'Receitas'],['bars','var(--rd)',brl(sum('d')),'Despesas'],['trend',T,brl(sum('c')-sum('d')),'Resultado']];
+ shell(greet('Rafael','Painel do síndico')+
+ `<div class="kpis">${k.map(i=>`<div class="card kpi">${ic(i[0],i[1],36)}<div><b>${i[2]}</b><span>${i[3]}</span></div></div>`).join('')}</div>
+ <section class="card panel"><div class="row"><h2>Receitas e despesas</h2><select id="per" aria-label="Período"><option>Semestre</option><option>Trimestre</option></select></div>
+ <div class="leg"><span><i style="background:var(--gr)"></i>Receitas</span><span><i style="background:var(--rd)"></i>Despesas</span></div>
+ <div class="chart"><div class="y"><span>1.200</span><span>900</span><span>600</span><span>300</span><span>0</span></div><div class="plot"><div class="bars" id="bars"></div><div class="x" id="x"></div></div></div></section>
+ <h3>Encomendas dos moradores</h3><div class="card panel" style="margin-top:0"><div class="row"><div><strong>Registrar recebimento</strong><small style="display:block;color:var(--mu);margin-top:4px">Cadastre uma entrega recebida na portaria e vincule ao apartamento.</small></div>${ic('rec',O,30)}</div><button class="go" data-v="encom" style="margin-top:12px;${dk}">Registrar encomenda</button></div>
+ <h3>Acesso rápido</h3>`+
+ quick([['Encomendas','rec',O,'encom'],['Moradores','users',B,'mor'],['Ocorrências','doc',O,'occ'],['Comunicados','mega',B,'com'],['Assembleias','users',O],['Documentos','fold',T,'docs'],['Relatórios','bars',G,'rel']],'q3')+contactsCard());
+ const draw=p=>{const d=data[p];
+  document.getElementById('bars').innerHTML=d.map(r=>`<div class="g"><div style="height:${r[1]/8}px;background:var(--gr)"></div><div style="height:${r[2]/8}px;background:var(--rd)"></div></div>`).join('');
+  document.getElementById('x').innerHTML=d.map(r=>`<span>${r[0]}</span>`).join('')};
+ draw('Semestre');document.getElementById('per').onchange=e=>draw(e.target.value);
+}
+
+/* ---------- MORADOR ---------- */
+function resident(){
+ shell(greet(RES.find(x=>x.u===myU()).n.split(' ')[0],'Apartamento '+myU()+(role==='conselho'?' • Conselho':''))+
+ `<div class="bill"><div>Minha próxima fatura</div><div class="row"><b>R$ 150,00</b><span style="font-size:14px;margin-bottom:6px">Vencimento: dia 10</span></div><div class="pont">${inv.paid?'Fatura paga ✓':'Com pontualidade: R$ 130,00'}</div></div>
+ <button class="wide" data-v="inv">${ic('doc','currentColor',22)}Ver minha fatura</button>
+ ${msgCard()}${neighborsCard()}${role==='conselho'&&cActive()?councilCard():''}<h3>Acesso rápido</h3>`+
+ quick([['Encomendas','rec',O,'encom'],['Ocorrências','tool',B,'occ'],['Comunicados','mega',B,'com'],['Assembleias','users',O],['Documentos','fold',T,'docs']],'q2')+
+ `<h3 class="r">Último comunicado<button class="lk" data-v="com">Ver todos →</button></h3>
+ <div class="card"><button class="item" data-v="comd:1">${ic('doc','var(--blue)',34)}<div><strong>Limpeza das calhas</strong><small>12/01/2027</small><small>Confira as orientações da administração.</small></div>${ic('chev','var(--mu)',20)}</button></div>
+ <h3 class="r">Minha ocorrência<button class="lk" data-v="occ">Ver todas →</button></h3>
+ <div class="card"><button class="item" data-v="occd:4">${ic('bulb','var(--blue)',34)}<div><strong>Iluminação do corredor</strong><small>#004 • 12/01/2027</small></div><span class="badge">Em análise</span>${ic('chev','var(--mu)',20)}</button></div>`);
+}
+
+/* ---------- ENCOMENDAS (DEMONSTRAÇÃO) ---------- */
+const PACKAGES=[
+ {id:1,u:'101',from:'Correios',desc:'Caixa pequena',date:'12/01/2027 10:24',status:'Aguardando retirada'},
+ {id:2,u:'204',from:'Transportadora',desc:'Envelope',date:'11/01/2027 16:40',status:'Retirada confirmada'},
+ {id:3,u:'201',from:'Loja online',desc:'Pacote médio',date:'10/01/2027 09:15',status:'Aguardando retirada'}
+];
+function packageView(){
+ const isAdmin=role==='sindico',u=myU(),list=PACKAGES.filter(p=>isAdmin||p.u===u);
+ const pending=list.filter(p=>p.status==='Aguardando retirada').length;
+ shell(hd('Encomendas',isAdmin?'home':'home')+
+ `<div class="card panel" style="margin-top:0"><div class="row"><div><strong>${isAdmin?'Controle de encomendas':'Minhas encomendas'}</strong><small style="display:block;color:var(--mu);margin-top:4px">${isAdmin?'Registro e acompanhamento de entregas':'Acompanhe os volumes recebidos pela administração'}</small></div><span class="badge">${pending} pendente${pending===1?'':'s'}</span></div></div>`+
+ (isAdmin?`<h3>Registrar recebimento</h3><div class="card panel" style="margin-top:0"><label>Apartamento<select id="pu" class="in">${RES.map(r=>`<option value="${r.u}">Apto ${r.u}</option>`).join('')}</select></label><label>Remetente / transportadora<input id="pf" class="in" placeholder="Ex.: Correios, loja ou transportadora"></label><label>Identificação da encomenda<input id="pd" class="in" placeholder="Ex.: caixa, envelope ou código (opcional)"></label><button class="go" data-act="savepkg" style="margin-top:0;${dk}">Registrar encomenda</button></div>`:'')+
+ `<h3>${isAdmin?'Todas as encomendas':'Histórico de recebimentos'}</h3><div class="card">${list.length?list.slice().reverse().map(p=>`<div class="item" style="cursor:default">${ic('rec',p.status==='Aguardando retirada'?'var(--or)':'var(--gr)',30)}<div style="flex:1"><strong>${esc(p.from)}${isAdmin?' • Apto '+p.u:''}</strong><small>${esc(p.desc||'Encomenda')}</small><small>Recebida em ${esc(p.date)}</small><small>${p.status}</small></div>${p.status==='Aguardando retirada'?(isAdmin?`<button class="lk" data-act="pkgout" data-val="${p.id}">Dar baixa</button>`:`<button class="lk" data-act="pkgout" data-val="${p.id}">Confirmar retirada</button>`):ic('ok','var(--gr)',22)}</div>`).join(''):'<div class="item"><div><strong>Nenhuma encomenda registrada</strong><small>Quando uma entrega for recebida, ela aparecerá aqui.</small></div></div>'}</div><p class="role" style="font-size:12px;padding:0 4px;margin-top:10px">Demonstração: os registros ficam apenas nesta sessão do navegador.</p>`)
+}
+
+/* ---------- PERFIL ---------- */
+function profile(){
+ const s=role==='sindico',c=role==='conselho',p=s?SIN:RES.find(x=>x.u===(c?'103':'101')),row=(l,v)=>`<div class="row" style="padding:14px 16px"><span style="color:var(--mu)">${l}</span><b>${v}</b></div>`;
+ shell(`<div style="display:flex;flex-direction:column;align-items:center;margin-top:8px">${avt(p,96)}<label class="wide" style="width:auto;padding:0 18px;margin-top:12px;cursor:pointer;height:40px;font-size:14px;color:var(--tx)">Alterar foto<input id="ph" type="file" accept="image/*" hidden></label></div>
+ <h1 style="text-align:center;margin-top:10px">${esc(p.n)}</h1><div class="role" style="text-align:center">${s?'Síndico • Via Park Sul':c?'Conselho • Apartamento 103':'Apartamento 101'}</div>
+ <div class="card panel"><label>Nome<input id="pn" class="in" value="${esc(p.n)}" maxlength="60"></label><label>Telefone / WhatsApp<input id="pt" class="in" inputmode="tel" value="${p.tel?fmtTel(p.tel):''}" placeholder="(61) 90000-0000"></label><label>E-mail<input id="pm" class="in" type="email" value="${esc(p.mail||'')}"></label><button class="go" data-act="saveprof" style="margin-top:0;${dk}">Salvar contato</button><p class="role" style="font-size:12px;margin:10px 0 0;line-height:1.4">${s?'Os moradores veem seu telefone e e-mail para falar com a administração.':'O síndico vê seu telefone e e-mail. Os vizinhos veem seu nome, foto e telefone, para contato sobre assuntos do condomínio.'}</p></div>`+
+ pwCard()+(s?'':`<h3>Contato do síndico</h3>${contactCard(SIN)}`)+
+ `<div class="card" style="margin-top:16px;padding:6px 0">${(s?[['Condomínio','Via Park Sul'],['Unidades','9']]:[['Unidade',c?'103':'101'],['Vencimento','Dia 10']]).map(r=>row(r[0],r[1])).join('')}</div>
+ <button class="wide" data-v="termos" style="margin-top:16px">Termos de uso e privacidade</button>
+ <button class="wide" data-out style="margin-top:12px">${ic('out','currentColor',22)}Sair</button>`);
+ const f=document.getElementById('ph');if(f)f.onchange=()=>pickPhoto(f.files[0],p)
+}
+
+/* ---------- DEMOS: OCORRÊNCIAS, COMUNICADOS, FATURA ---------- */
+P.ok='<path d="M5 13l4 4L19 7"/>';
+const $=i=>document.getElementById(i),today=()=>new Date().toLocaleDateString('pt-BR'),num=n=>'#'+String(n).padStart(3,'0');
+const OCC=[
+{id:4,t:'Iluminação do corredor',d:'12/01/2027',s:'Em análise',own:1,tx:'Lâmpada queimada no corredor do 2º andar, próximo ao apto 201.',tl:['12/01 · Ocorrência registrada','13/01 · Enviada para análise da administração']},
+{id:3,t:'Portão da garagem',d:'08/01/2027',s:'Em andamento',own:0,tx:'O portão automático trava durante a abertura.',tl:['08/01 · Ocorrência registrada','09/01 · Técnico agendado para a semana']},
+{id:2,t:'Vazamento no hall',d:'05/01/2027',s:'Resolvida',own:0,tx:'Infiltração no teto do hall do térreo.',tl:['05/01 · Ocorrência registrada','06/01 · Reparo executado','07/01 · Resolvida']},
+{id:1,t:'Interfone sem som',d:'04/01/2027',s:'Resolvida',own:1,tx:'O interfone do apto 101 não emite som.',tl:['04/01 · Ocorrência registrada','05/01 · Aparelho substituído']}];
+const COM=[
+{id:1,t:'Limpeza das calhas',d:'12/01/2027',read:0,tx:'Na próxima semana será feita a limpeza das calhas. Pedimos que retirem objetos das varandas do último andar até quarta-feira.'},
+{id:2,t:'Assembleia: Convenção e Regimento Interno',d:'10/01/2027',read:1,tx:'Convocamos todos os moradores para a próxima assembleia, que deliberará sobre a Convenção de Condomínio e o Regimento Interno. Data e horário serão informados em breve.'},
+{id:3,t:'Dedetização das áreas comuns',d:'08/01/2027',read:1,tx:'A dedetização ocorrerá no sábado, das 9h às 12h. Evite circular pelas áreas comuns nesse período.'}];
+const inv={paid:false};
+const BD={'Em análise':['var(--orbg)','var(--or)'],'Em andamento':['rgba(31,111,229,.15)','var(--blue)'],'Resolvida':['rgba(30,123,58,.15)','var(--gr)']};
+const bdg=s=>`<span class="badge" style="background:${BD[s][0]};color:${BD[s][1]}">${s}</span>`;
+const hd=(t,back,btn)=>`<div class="row" style="margin:0 4px 14px"><div style="display:flex;align-items:center;gap:10px">${back?`<button class="ib" data-v="${back}" aria-label="Voltar" style="color:var(--tx);transform:rotate(180deg)">${ic('arr','currentColor',24)}</button>`:''}<h1 style="font-size:26px">${t}</h1></div>${btn||''}</div>`;
+const nb=(l,v)=>`<button class="lk" data-v="${v}" style="font-weight:700">+ ${l}</button>`;
+const dk='background:var(--bk);color:#fff';
+
+function occList(){const l=OCC.filter(o=>role==='sindico'||o.own);
+ shell(hd('Ocorrências',null,nb('Nova','occn'))+`<div class="card">${l.map(o=>`<button class="item" data-v="occd:${o.id}">${ic('bulb','var(--blue)',30)}<div><strong>${o.t}</strong><small>${num(o.id)} • ${o.d}</small></div>${bdg(o.s)}${ic('chev','var(--mu)',18)}</button>`).join('')}</div>`)}
+function occDetail(id){const o=OCC.find(x=>x.id==id);
+ shell(hd('Ocorrência '+num(o.id),'occ')+`<div class="card panel" style="margin-top:0"><div class="row"><h2>${o.t}</h2>${bdg(o.s)}</div><p style="color:var(--mu);margin:6px 0">Aberta em ${o.d}</p><p style="margin:10px 0 0;line-height:1.5">${o.tx}</p></div><h3>Andamento</h3><div class="card panel" style="margin-top:0">${o.tl.map(t=>`<div style="display:flex;gap:10px;padding:6px 0"><i style="flex:none;width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:5px"></i><span>${t}</span></div>`).join('')}</div>`+(role==='sindico'?`<h3>Atualizar status</h3><div class="q" style="grid-template-columns:repeat(3,1fr)">${Object.keys(BD).map(s=>`<button data-act="st" data-val="${s}" style="height:48px;${s===o.s?'outline:2px solid var(--blue)':''}">${s}</button>`).join('')}</div>`:''))}
+function occNew(){shell(hd('Nova ocorrência','occ')+`<div class="card panel" style="margin-top:0"><label>Título<input id="ft" class="in" placeholder="Ex.: Lâmpada queimada"></label><label>Descrição<textarea id="fd" class="in" rows="4" placeholder="Descreva o problema"></textarea></label><button class="go" data-act="saveocc" style="margin-top:0;${dk}">Registrar ocorrência</button></div>`)}
+
+function comList(){shell(hd('Comunicados','home',role==='sindico'?nb('Novo','comn'):'')+`<div class="card">${COM.map(c=>`<button class="item" data-v="comd:${c.id}">${ic('doc','var(--blue)',30)}<div><strong>${c.t}</strong><small>${c.d}</small></div>${c.read?'':'<i style="width:10px;height:10px;border-radius:50%;background:var(--blue)"></i>'}${ic('chev','var(--mu)',18)}</button>`).join('')}</div>`)}
+function comDetail(id){const c=COM.find(x=>x.id==id);c.read=1;
+ shell(hd('Comunicado','com')+`<div class="card panel" style="margin-top:0"><h2>${c.t}</h2><p style="color:var(--mu);margin:6px 0">Publicado em ${c.d}</p><p style="line-height:1.6;margin:12px 0 0">${c.tx}</p></div>${role==='sindico'?'<p class="role" style="font-size:14px;padding:0 4px">Enviado para 9 unidades • 7 leram</p>':''}`)}
+function comNew(){shell(hd('Novo comunicado','com')+`<div class="card panel" style="margin-top:0"><label>Título<input id="ft" class="in" placeholder="Ex.: Manutenção do portão"></label><label>Mensagem<textarea id="fd" class="in" rows="5" placeholder="Escreva o comunicado"></textarea></label><button class="go" data-act="savecom" style="margin-top:0;${dk}">Publicar para os moradores</button></div>`)}
+
+const PIX='00020126360014br.gov.bcb.pix0114viaparksul-101520400005303986540613000.005802BR5911VIA PARK SUL6009SAO PAULO';
+const qr=()=>{let s=7,h='';for(let y=0;y<21;y++)for(let x=0;x<21;x++){let on;const c=[[0,0],[14,0],[0,14]].find(c=>x>=c[0]&&x<c[0]+7&&y>=c[1]&&y<c[1]+7);if(c){const a=x-c[0],b=y-c[1];on=a%6==0||b%6==0||(a>1&&a<5&&b>1&&b<5)}else{s=(s*73+19)%1009;on=s%2==0}h+=`<i style="background:${on?'#000':'#fff'}"></i>`}return`<div class="qr" role="img" aria-label="QR Code Pix (demonstração)">${h}</div>`};
+function invoice(){const p=inv.paid;
+ shell(hd('Faturas')+`<div class="bill"><div class="row"><span>Janeiro/2027</span>${p?'<span class="badge" style="background:#1e7b3a;color:#fff">Paga</span>':'<span class="badge">Em aberto</span>'}</div><b>R$ 130,00</b><div style="font-size:14px;color:#cfd2d8;margin-top:4px">${p?'Pago em '+today():'Vence dia 10/01/2027 • R$ 150,00 após o vencimento'}</div></div><div class="card panel"><div class="row"><span>Cota condominial</span><b>R$ 150,00</b></div><div class="row" style="margin-top:10px"><span>Desconto de pontualidade</span><b style="color:var(--gr)">− R$ 20,00</b></div><div class="row" style="margin-top:10px;border-top:1px solid var(--bd);padding-top:10px"><span>Total</span><b>R$ 130,00</b></div></div>`+(p?`<button class="wide" data-t="Comprovante baixado (demonstração)">${ic('doc','currentColor',22)}Baixar comprovante</button>`:`<button class="go" data-v="pix" style="margin-top:0;${dk}">Pagar com Pix</button><button class="wide" data-t="Boleto gerado (demonstração)">${ic('rec','currentColor',22)}Gerar boleto</button>`)+`<h3>Histórico</h3><div class="card">${[['Sem faturas anteriores','A cobrança do condomínio começa em janeiro/2027']].map(r=>`<div class="row" style="padding:14px 16px"><div><strong>${r[0]}</strong><small style="display:block;color:var(--mu)">${r[1]}</small></div></div>`).join('')}</div>`)}
+function pix(){shell(hd('Pagamento Pix','inv')+`<div class="card panel" style="margin-top:0;text-align:center"><div style="color:var(--mu)">Valor a pagar</div><b style="font-size:30px">R$ 130,00</b>${qr()}<div style="font-size:11px;color:var(--mu);word-break:break-all">${PIX}</div></div><button class="wide" data-act="copy">Copiar código Pix</button><button class="go" data-act="pay" style="background:var(--gr);color:#fff">Simular pagamento</button>`)}
+function okv(){shell(`<div class="av" style="background:var(--gr)">${ic('ok','#fff',44)}</div><h1 style="text-align:center">Pagamento confirmado</h1><div class="role" style="text-align:center">R$ 130,00 • Pix • ${today()}</div><div class="card panel"><div class="row"><span>Fatura</span><b>Janeiro/2027</b></div><div class="row" style="margin-top:10px"><span>Unidade</span><b>Apto 101</b></div><div class="row" style="margin-top:10px"><span>Protocolo</span><b>VPS-482910</b></div></div><button class="go" data-v="inv" style="${dk}">Voltar às faturas</button>`)}
+
+function subView(){const[k,id]=sub.split(':');({conv,termos:termsView,viz:neighbors,ctt:contacts,res:()=>resView(id),mor:morList,chat:()=>chat(id),msg:()=>chat(myU()),docs,docd:docDetail,rel,lnn:lnNew,com:comList,comd:()=>comDetail(id),comn:comNew,occd:()=>occDetail(id),occn:occNew,encom:packageView,pix,ok:okv})[k]()}
+function go(v){const k=v.split(':')[0];
+ if(k==='home'){tab='home';sub=null}else if(k==='perf'){tab='perf';sub=null}else if(k==='fin'){tab='fin';sub=null}else if(k==='cons'){tab='cons';sub=null}else if(k==='inv'){tab='fat';sub=null}else if(k==='occ'){tab='occ';sub=null}else{sub=v;tab=k.startsWith('occ')?'occ':(k==='pix'||k==='ok')?'fat':'home'}
+ home()}
+function act(a,v){
+ if(a==='ff'){ff=v;return finance()}
+ if(a==='pdf')return pdf();
+ if(a==='csv')return csv();
+ if(a==='savepw'){const a0=$('pa').value,n1=$('pn1').value,n2=$('pn2').value;if(!a0)return toast('Informe a senha atual');if(n1.length<8)return toast('A nova senha precisa ter ao menos 8 caracteres');if(!/[A-Za-z]/.test(n1)||!/\d/.test(n1))return toast('Use letras e números na nova senha');if(n1===a0)return toast('A nova senha deve ser diferente da atual');if(n1!==n2)return toast('As senhas não conferem');['pa','pn1','pn2'].forEach(i=>$(i).value='');pwMeter('');return toast('Senha alterada com sucesso')}
+ if(a==='conf'){CONF[MONTH+'Gustavo']={st:v,d:today()};toast(v==='conferido'?'Balancete marcado como conferido':'Parecer com ressalva registrado');return council()}
+ if(a==='cend'){const d=$('ce2').value;if(!d)return toast('Informe uma data');COUNCIL_END=d;toast('Data de acesso atualizada');return rel()}
+ if(a==='dlata')return dlAta();
+ if(a==='terms0'){accDraft=document.getElementById('ac').checked;return termsView()}
+ if(a==='tologin')return pendingInv?inviteView(pendingInv):loginView();
+ if(a==='mkinv'){const u=$('cu').value,em=$('ce').value.trim().toLowerCase();if(em&&!/^\S+@\S+\.\S+$/.test(em))return toast('E-mail inválido');const iv={id:'i'+Date.now(),u,role:$('cr').value,tok:u+'-'+rnd(),email:em,exp:Date.now()+(+$('cd').value)*864e5,st:'pendente'};INV.push(iv);try{navigator.clipboard.writeText(invUrl(iv.tok))}catch(e){}toast('Link gerado e copiado');return conv()}
+ if(a==='cp'){const iv=INV.find(i=>i.id===v);try{navigator.clipboard.writeText(invUrl(iv.tok))}catch(e){}return toast('Link copiado')}
+ if(a==='rv'){INV.find(i=>i.id===v).st='revogado';toast('Convite revogado');return conv()}
+ if(a==='reg')return register()
+ if(a==='saveprof'){const p=role==='sindico'?SIN:RES.find(x=>x.u===(role==='conselho'?'103':'101')),tel=$('pt').value.replace(/\D/g,''),mail=$('pm').value.trim(),n=$('pn').value.trim();if(!n)return toast('Informe seu nome');if(tel&&(tel.length<10||tel.length>11))return toast('Telefone inválido: use DDD + número');if(mail&&!/^\S+@\S+\.\S+$/.test(mail))return toast('E-mail inválido');Object.assign(p,{n,tel,mail});toast('Contato salvo');return profile()}
+ if(a==='send'){const t=$('mi').value.trim();if(!t)return;const u=sub==='msg'?myU():sub.split(':')[1];(MSG[u]||(MSG[u]=[])).push({f:role==='sindico'?'s':'m',t,w:'Hoje '+new Date().toTimeString().slice(0,5),r:false});return chat(u)}
+ if(a==='lanc'){let n=0;CONTR.forEach(c=>{if(!launched(c)){EXT.push({k:c.k,t:c.t,c:c.c,w:`${MONTH}-${p2(c.d)}T09:00`,v:c.v,ct:c.id});n++}});toast(n?n+' lançamento(s) criado(s)':'Contratos já lançados');return rel()}
+ if(a==='savelan'){const t=$('ld').value.trim(),v=parseFloat($('lv').value.replace(/\./g,'').replace(',','.')),dt=$('ldt').value;if(!t||!(v>0)||!dt)return toast('Preencha descrição, valor e data');const k=$('lt').value,cat=$('lc').value.trim()||'Outros',id='x'+Date.now(),rec=$('lr').checked;EXT.push({k,t,c:cat,w:dt+'T09:00',v,ct:rec?id:undefined});if(rec)CONTR.push({id,t,c:cat,v,d:+dt.slice(8,10),k});toast('Lançamento salvo');return go('rel')}
+ if(a==='st'){const o=OCC.find(x=>x.id==sub.split(':')[1]);if(o.s!==v){o.s=v;o.tl.push(today().slice(0,5)+' · Status alterado para '+v)}toast('Status: '+v);return occDetail(o.id)}
+ if(a==='savepkg'){if(role!=='sindico')return toast('Somente a administração registra recebimentos');const u=$('pu').value,from=$('pf').value.trim(),desc=$('pd').value.trim();if(!from)return toast('Informe o remetente ou a transportadora');PACKAGES.push({id:Math.max(0,...PACKAGES.map(p=>p.id))+1,u,from,desc:desc||'Encomenda',date:today()+' '+new Date().toTimeString().slice(0,5),status:'Aguardando retirada'});toast('Encomenda registrada para o apto '+u);return packageView()}
+ if(a==='pkgout'){const p=PACKAGES.find(p=>p.id===+v);if(!p)return toast('Encomenda não encontrada');p.status='Retirada confirmada';p.outDate=today()+' '+new Date().toTimeString().slice(0,5);toast('Retirada confirmada');return packageView()}
+ if(a==='saveocc'){const t=$('ft').value.trim();if(!t)return toast('Informe um título');OCC.unshift({id:Math.max(...OCC.map(o=>o.id))+1,t,d:today(),s:'Em análise',own:1,tx:$('fd').value.trim()||'Sem descrição.',tl:[today().slice(0,5)+' · Ocorrência registrada']});toast('Ocorrência registrada');return go('occ')}
+ if(a==='savecom'){const t=$('ft').value.trim();if(!t)return toast('Informe um título');COM.unshift({id:Math.max(...COM.map(c=>c.id))+1,t,d:today(),read:1,tx:$('fd').value.trim()||'Sem mensagem.'});toast('Comunicado publicado');return go('com')}
+ if(a==='copy'){try{navigator.clipboard.writeText(PIX)}catch(e){}return toast('Código Pix copiado')}
+ if(a==='pay'){toast('Processando pagamento…');setTimeout(()=>{if(!inv.paid){inv.paid=true;EXT.unshift({k:'c',t:'Cota Apto 101',c:'Taxa condominial • Pix',w:'2027-01-09T'+new Date().toTimeString().slice(0,5),v:130})}if(role==='morador')go('ok')},1200)}}
+
+/* ---------- FINANCEIRO (EXTRATO) ---------- */
+let ff='all';
+const p2=n=>String(n).padStart(2,'0');
+const EXT=[...['001','102','103','104','201','202','203','204'].map((u,i)=>({k:'c',t:'Cota Apto '+u,c:'Taxa condominial • Pix',w:`2027-01-0${i+2}T${p2(9+i)}:${p2(10+i*7)}`,v:130})),
+{k:'d',t:'Energia – áreas comuns',c:'Contas de consumo',w:'2027-01-04T08:00',v:40},
+{k:'d',t:'Empresa de limpeza',c:'Serviços',w:'2027-01-06T10:30',v:200,ct:'limp'}];
+let MONTH='2027-01';const START='2027-01',mEXT=(m=MONTH)=>EXT.filter(e=>e.w.startsWith(m));
+const brl=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),sum=k=>mEXT().filter(e=>e.k===k).reduce((a,e)=>a+e.v,0),fdt=i=>`${i.slice(8,10)}/${i.slice(5,7)}/${i.slice(0,4)} às ${i.slice(11,16)}`;
+function finance(){if(role==='conselho'&&!cActive())return expired();
+ const l=mEXT().filter(e=>ff==='all'||e.k===ff).sort((a,b)=>b.w.localeCompare(a.w)),c=sum('c'),d=sum('d');
+ const seg=(v,n)=>`<button data-act="ff" data-val="${v}" style="flex:1;height:40px;border:0;border-radius:8px;${ff===v?'background:var(--bk);color:#fff;font-weight:700':'background:none;color:var(--tx)'}">${n}</button>`;
+ const ico=e=>`<span style="flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:${e.k==='c'?'rgba(30,123,58,.15)':'rgba(211,47,47,.15)'};color:${e.k==='c'?'var(--gr)':'var(--rd)'}">${e.k==='c'?'↓':'↑'}</span>`;
+ const pend=!inv.paid&&ff!=='d'?`<div class="item" style="cursor:default"><span style="flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--orbg);color:var(--or);font-weight:800">…</span><div><strong>Cota Apto 101</strong><small>Taxa condominial</small><small>Previsto para 10/01/2027</small></div><div style="text-align:right"><b style="color:var(--mu);white-space:nowrap">+ ${brl(130)}</b><small>Pendente</small></div></div>`:'';
+ shell(hd('Financeiro',role==='conselho'?'cons':null)+`<div class="card panel" style="margin-top:0"><div class="row"><div style="color:var(--mu)">Saldo de ${mLabel(MONTH).toLowerCase()}</div>${monthSel()}</div><b style="font-size:30px">${brl(c-d)}</b><div class="row" style="margin-top:12px"><div><small style="color:var(--mu)">Entradas</small><div style="color:var(--gr);font-weight:700">+ ${brl(c)}</div></div><div style="text-align:right"><small style="color:var(--mu)">Saídas</small><div style="color:var(--rd);font-weight:700">− ${brl(d)}</div></div></div></div>
+ <div style="display:flex;gap:4px;background:var(--chip);padding:4px;border-radius:12px;margin-top:12px">${seg('all','Extrato')}${seg('c','Receitas')}${seg('d','Despesas')}</div>
+ <div class="card" style="margin-top:12px">${pend}${l.map(e=>`<div class="item" style="cursor:default">${ico(e)}<div><strong>${e.t}</strong><small>${e.c}</small><small>${e.k==='c'?'Creditado':'Debitado'} em ${fdt(e.w)}</small></div><b style="white-space:nowrap;color:${e.k==='c'?'var(--gr)':'var(--rd)'}">${e.k==='c'?'+':'−'} ${brl(e.v)}</b></div>`).join('')}</div>
+ <p class="role" style="font-size:13px;padding:0 4px;margin-top:10px">Valores ilustrativos.</p>`);bindMM(finance)}
+
+/* ---------- RELATÓRIOS (PDF MENSAL) ---------- */
+const CONTR=[
+{id:'cont',t:'Contabilidade',c:'Serviços contábeis',v:300,d:10,k:'d'},
+{id:'limp',t:'Empresa de limpeza',c:'Serviços',v:200,d:6,k:'d'},
+{id:'tel',t:'Telefonia / interfone',c:'Telefonia',v:60,d:8,k:'d'},
+{id:'seg',t:'Seguro condominial',c:'Seguro (R$ 1.000,00/ano)',v:83.33,d:12,k:'d'}];
+const launched=c=>mEXT().some(e=>e.ct===c.id);
+let SALDO_INI=0;
+const catName=e=>(e.c||'Outros').split(' • ')[0];
+const catSum=k=>{const m={};mEXT().filter(e=>e.k===k).forEach(e=>{const c=catName(e);m[c]=(m[c]||0)+e.v});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const bal=()=>{const c=sum('c'),x=sum('d'),ini=SALDO_INI+EXT.filter(e=>{const m=e.w.slice(0,7);return m>=START&&m<MONTH}).reduce((a,e)=>a+(e.k==='c'?e.v:-e.v),0);return{c,x,res:c-x,ini,fim:ini+c-x}};
+const paidU=u=>mEXT().some(e=>e.k==='c'&&e.t==='Cota Apto '+u);
+function rel(){if(role==='conselho'&&!cActive())return expired();const b=bal(),pend=CONTR.filter(k=>!launched(k)).length,pu=RES.filter(r=>!paidU(r.u));
+ const cell=(l,v,col,al)=>`<div style="text-align:${al||'left'}"><small style="color:var(--mu)">${l}</small><div style="font-weight:700;color:${col}">${v}</div></div>`;
+ const cat=(ti,k,col)=>{const l=catSum(k),tot=sum(k)||1;return `<div class="card panel" style="margin-top:10px"><h2 style="font-size:17px">${ti}</h2>${l.map(r=>`<div class="row" style="margin-top:10px"><span>${esc(r[0])} <small style="color:var(--mu)">${Math.round(r[1]/tot*100)}%</small></span><b style="color:${col}">${brl(r[1])}</b></div>`).join('')||'<p class="role" style="font-size:14px">Sem lançamentos.</p>'}<div class="row" style="margin-top:12px;border-top:1px solid var(--bd);padding-top:10px"><b>Total</b><b style="color:${col}">${brl(sum(k))}</b></div></div>`};
+ shell(hd('Relatórios',role==='conselho'?'cons':'home')+`<div class="card panel" style="margin-top:0"><div class="row"><h2>Balancete</h2>${monthSel()}</div>
+ <div class="row" style="margin-top:14px">${cell('Receitas',brl(b.c),'var(--gr)')}${cell('Despesas',brl(b.x),'var(--rd)','center')}${cell('Resultado',brl(b.res),'var(--tx)','right')}</div>
+ <div style="border-top:1px solid var(--bd);margin-top:14px;padding-top:12px">${MONTH===START?(role==='sindico'?`<label style="display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--tx);font-size:14px">Saldo inicial do caixa (R$)<input id="si" class="in" inputmode="decimal" value="${b.ini.toFixed(2).replace('.',',')}" style="width:130px;margin:0;text-align:right"></label>`:`<div class="row"><span>Saldo inicial do caixa</span><b>${brl(b.ini)}</b></div>`):`<div class="row"><span>Saldo anterior <small style="color:var(--mu)">(automático)</small></span><b>${brl(b.ini)}</b></div><p class="role" style="font-size:12px;margin:4px 0 0">Igual à sobra de caixa de ${mLabel(prevM(MONTH))}</p>`}
+ <div class="row" style="margin-top:12px"><b>Sobra de caixa (saldo final)</b><b style="font-size:22px;color:${b.fim>=0?'var(--gr)':'var(--rd)'}">${brl(b.fim)}</b></div></div>
+ <button class="go" data-act="pdf" style="${dk}">${ic('doc','#fff',20).replace('<svg','<svg style="vertical-align:-4px;margin-right:8px"')}Gerar balancete em PDF</button><button class="wide" data-act="csv">Exportar planilha (CSV)</button></div>
+ ${cat('Receitas por categoria','c','var(--gr)')}${cat('Despesas por categoria','d','var(--rd)')}
+ <div class="card panel" style="margin-top:10px"><div class="row"><span>Arrecadação das cotas</span><b>${RES.length-pu.length} de ${RES.length} unidades</b></div><div class="row" style="margin-top:8px"><span style="color:var(--mu)">A receber${pu.length?' (Apto '+pu.map(r=>r.u).join(', ')+')':''}</span><b>${brl(pu.length*130)}</b></div></div>
+ ${reviewsCard()}
+ <h3 class="r">Contratos e serviços${role==='conselho'?'':nb('Lançamento','lnn')}</h3>
+ <div class="card">${CONTR.map(k=>`<div class="item" style="cursor:default"><div><strong>${k.t}</strong><small>${k.c} • todo dia ${k.d}</small></div><div style="text-align:right"><b style="white-space:nowrap;color:${k.k==='c'?'var(--gr)':'var(--rd)'}">${brl(k.v)}</b>${launched(k)?'<small style="color:var(--gr)">Lançado ✓</small>':'<small style="color:var(--or)">A lançar</small>'}</div></div>`).join('')}</div>`+
+ (pend&&role!=='conselho'?`<button class="wide" data-act="lanc">Lançar contratos do mês (${pend})</button>`:'')+
+ `<p class="role" style="font-size:13px;padding:0 4px;margin-top:12px;line-height:1.5">Cada contrato é cadastrado uma única vez. Os lançamentos alimentam o extrato, o painel e o balancete, sem preencher nada de novo.</p>`);
+ const si=$('si');if(si)si.onchange=e=>{const v=parseFloat(e.target.value.replace(/\./g,'').replace(',','.'));SALDO_INI=isNaN(v)?0:v;rel()};bindMM(rel)}
+function lnNew(){shell(hd('Novo lançamento','rel')+`<div class="card panel" style="margin-top:0"><label>Tipo<select id="lt" class="in"><option value="d">Despesa</option><option value="c">Receita</option></select></label><label>Descrição<input id="ld" class="in" placeholder="Ex.: Contador"></label><label>Categoria<input id="lc" class="in" placeholder="Ex.: Serviços contábeis"></label><label>Valor (R$)<input id="lv" class="in" inputmode="decimal" placeholder="180,00"></label><label>Data<input id="ldt" type="date" class="in" value="${MONTH}-10" min="${MONTH}-01" max="${MONTH}-${p2(new Date(+MONTH.slice(0,4),+MONTH.slice(5),0).getDate())}"></label><label style="display:flex;gap:10px;align-items:center;color:var(--tx);margin-bottom:14px"><input id="lr" type="checkbox"> Repetir todo mês (contrato recorrente)</label><button class="go" data-act="savelan" style="margin-top:0;${dk}">Salvar lançamento</button></div><p class="role" style="font-size:13px;padding:0 4px">Registre uma vez: extrato, painel e PDF são atualizados automaticamente.</p>`)}
+
+async function saveFile(n,b,m='Relatório PDF gerado'){
+ try{const dl=typeof claude!=='undefined'&&await claude.use('downloads');if(dl){await dl.save({filename:n,data:b});return toast(m)}}catch(e){if(e&&e.code==='declined')return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();toast(m)}catch(e){toast('Download indisponível neste ambiente')}}
+function pdf(){
+ const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return toast('Gerador de PDF indisponível');
+ const d=new J({unit:'mm',format:'a4'}),W=210,M=16,R=W-M,f=brl,b=bal(),s=x=>String(x).replace(/[\u2013\u2014]/g,'-');
+ const fd=i=>`${i.slice(8,10)}/${i.slice(5,7)}/${i.slice(0,4)}`,ft=i=>fd(i)+' '+i.slice(11,16);let y=0;
+ const set=(z,bo,c)=>{d.setFont('helvetica',bo?'bold':'normal');d.setFontSize(z);Array.isArray(c)?d.setTextColor(c[0],c[1],c[2]):d.setTextColor(c||0)};
+ const chk=h=>{if(y+h>278){d.addPage();y=20}};
+ const title=t=>{chk(20);set(13,1);d.text(t,M,y);y+=3;d.setDrawColor(190);d.line(M,y,R,y);y+=7};
+ const row=(c,bo)=>{chk(7);set(10,bo);d.text(s(c[0]),M,y);d.text(s(c[1]),M+34,y);d.text(s(c[2]),M+100,y);d.text(s(c[3]),R,y,{align:'right'});y+=6.5};
+ const kv=(l,v,bo,col)=>{chk(8);set(11,bo,col);d.text(l,M,y);d.text(v,R,y,{align:'right'});y+=7.5};
+ /* cabeçalho */
+ d.setFillColor(17,17,17);d.rect(0,0,W,34,'F');set(18,1,255);d.text('VIA PARK SUL',M,14);set(12,0,255);d.text('Balancete mensal - '+mLabel(MONTH),M,22);set(9,0,200);d.text('Condomínio Via Park Sul - Quadra 1, Lote 02, MR 06, Setor Sul, Planaltina/GO',M,29);y=44;
+ /* 1 identificação */
+ title('1. Identificação');
+ kv('Competência',mLabel(MONTH));kv('Período',periodo(MONTH));kv('Síndico','Rafael dos Santos Joaquim');kv('CNPJ','A informar após o registro do condomínio');y+=3;
+ /* 2 resumo */
+ title('2. Resumo financeiro e sobra de caixa');
+ kv('Saldo anterior',f(b.ini));kv('(+) Total de receitas',f(b.c),0,[30,123,58]);kv('(-) Total de despesas',f(b.x),0,[211,47,47]);kv('(=) Resultado do mês',f(b.res),1);
+ chk(16);d.setFillColor(238,240,243);d.roundedRect(M,y-4,R-M,13,2,2,'F');kv('SOBRA DE CAIXA (saldo final)',f(b.fim),1,b.fim>=0?[30,123,58]:[211,47,47]);y+=6;
+ /* 3 e 4 receitas e despesas */
+ [['3. Receitas','c'],['4. Despesas','d']].forEach(sec=>{const k=sec[1],tot=sum(k)||1;
+  title(sec[0]+' por categoria');row(['Categoria','','Participação','Valor'],1);
+  catSum(k).forEach(r=>row([r[0],'',Math.round(r[1]/tot*100)+'%',f(r[1])]));row(['Total','','',f(sum(k))],1);y+=4;
+  set(11,1);chk(10);d.text(sec[0]+' - detalhamento',M,y);y+=7;row(['Data/hora','Descrição','Categoria','Valor'],1);
+  mEXT().filter(e=>e.k===k).sort((a,c)=>a.w.localeCompare(c.w)).forEach(e=>row([ft(e.w),e.t,catName(e),f(e.v)]));
+  row(['','','Total',f(sum(k))],1);y+=5});
+ /* 5 arrecadação */
+ title('5. Arrecadação das cotas condominiais');
+ const pu=RES.filter(r=>!paidU(r.u));
+ kv('Unidades adimplentes',(RES.length-pu.length)+' de '+RES.length);kv('Previsto (cota com pontualidade)',f(RES.length*130));kv('Recebido',f(sum('c')));kv('A receber'+(pu.length?' (Apto '+pu.map(r=>r.u).join(', ')+')':''),f(pu.length*130));y+=3;
+ /* 6 contratos */
+ title('6. Contratos e serviços recorrentes');row(['Vencimento','Fornecedor','Categoria','Valor mensal'],1);
+ CONTR.forEach(k=>row(['Dia '+k.d,k.t,k.c,f(k.v)+(launched(k)?'':' *')]));set(8,0,120);chk(6);d.text('* ainda não lançado no mês',M,y);y+=10;
+ /* 7 assinaturas */
+ chk(70);title('7. Conferência e assinaturas');set(10,0);d.text('Planaltina/GO, ____ de ______________ de 2027.',M,y);y+=16;
+ [['Síndico','Rafael dos Santos Joaquim'],['Conselho fiscal','Gustavo Souza da Rocha'],['Conselho fiscal','Maria Simone Lima'],['Conselho fiscal','Igor da Silva Serafim'],['Contador(a)','Nome e registro no CRC']].forEach(a=>{chk(16);d.setDrawColor(120);d.line(M,y,M+90,y);set(9,1);d.text(a[0],M,y+5);set(9,0);d.text(a[1],M+28,y+5);y+=16});
+ /* rodapé */
+ const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);set(8,0,120);d.text('Gerado automaticamente em '+today()+' - Valores ilustrativos',M,290);d.text('Página '+i+'/'+n,R,290,{align:'right'})}
+ saveFile(`balancete-via-park-sul-${MONTH}.pdf`,d.output('blob'),'Balancete em PDF gerado')}
+function csv(){const q=x=>`"${String(x??'').replace(/"/g,'""')}"`,v=n=>n.toFixed(2).replace('.',','),fd=i=>`${i.slice(8,10)}/${i.slice(5,7)}/${i.slice(0,4)}`,b=bal();
+ const rows=[['Data','Hora','Tipo','Descrição','Categoria','Valor (R$)']].concat(mEXT().slice().sort((a,c)=>a.w.localeCompare(c.w)).map(e=>[fd(e.w),e.w.slice(11,16),e.k==='c'?'Receita':'Despesa',e.t,catName(e),v(e.v)]),[[],['','','','Total de receitas','',v(b.c)],['','','','Total de despesas','',v(b.x)],['','','','Resultado do mês','',v(b.res)],['','','','Saldo anterior','',v(b.ini)],['','','','Sobra de caixa (saldo final)','',v(b.fim)]]);
+ saveFile(`lancamentos-via-park-sul-${MONTH}.csv`,new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}),'Planilha exportada')}
+
+/* ---------- DOCUMENTOS ---------- */
+const ATA_URL='/_blob/657024ce33af586918497eeeb79980b1';
+const DEL=[
+['Instalação do condomínio','Aprovada a instalação formal, com CNPJ e registro em cartório, a partir de janeiro de 2027.','5 a favor'],
+['Convenção e Regimento Interno','Convenção genérica da construtora apresentada. Alterações e Regimento Interno serão votados na próxima assembleia.','5 a favor'],
+['Síndico','Rafael dos Santos Joaquim, com isenção da cota condominial. Mandato: 21/11/2027 a 21/11/2028.','5 a favor'],
+['Conselho fiscal/consultivo','Gustavo Souza da Rocha, Maria Simone Lima e Igor da Silva Serafim. Mandato até 21/11/2028.','5 a favor'],
+['Cota condominial','R$ 150,00, vencimento todo dia 10, por boleto. Com pontualidade: R$ 130,00. Em atraso: R$ 150,00 + 2% de multa + 1% de juros.','5 a favor'],
+['Custos médios mensais previstos','Energia R$ 40,00 • interfone R$ 60,00 • contabilidade R$ 300,00 • limpeza R$ 200,00 • seguro R$ 1.000,00 (anual).',''],
+['Fundo de reserva','Não haverá por enquanto. Será rediscutido em assembleia futura.','5 a favor'],
+['Serviços contratados (jan/2027)','Contabilidade, telefonia, seguro condominial e limpeza das áreas comuns.','4 a favor, 1 abstenção'],
+['Conta bancária','Movimentação pelo síndico e pelo consultor Gustavo Souza da Rocha.','5 a favor'],
+['Seguro obrigatório','Contratação a partir de janeiro de 2027.',''],
+['Assuntos gerais','Limpeza das calhas a cada 3 meses, tela de proteção nas calhas, uso correto dos portões (carros e pedestres) e atenção à convivência entre vizinhos.','']];
+function docs(){shell(hd('Documentos','home')+`<div class="card"><button class="item" data-v="docd:ata">${ic('doc','var(--blue)',32)}<div><strong>Ata da Assembleia Geral de Instalação</strong><small>21/11/2026 • PDF • 270 KB</small></div>${ic('chev','var(--mu)',18)}</button></div><p class="role" style="font-size:13px;padding:0 4px;margin-top:10px">Outros documentos (Convenção, Regimento Interno) serão publicados após a próxima assembleia.</p>`)}
+function docDetail(){shell(hd('Ata de instalação','docs')+`<div class="card panel" style="margin-top:0"><h2>Assembleia Geral de Instalação</h2><p style="color:var(--mu);margin:6px 0 0;line-height:1.5">21/11/2026 • Google Meet • encerrada às 11:20<br>Convocada por Caperon Incorporações Ltda.<br>Presidente: Laís Lorena Barbosa Garcia Ivo<br>Secretário: Rafael dos Santos Joaquim</p></div>
+ <button class="go" data-act="dlata" style="${dk};margin-top:12px">Baixar PDF da ata</button>
+ <a class="wide" href="${ATA_URL}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Abrir PDF original no navegador</a>
+ <h3>Principais deliberações</h3><div class="card">${DEL.map(r=>`<div class="item" style="cursor:default;align-items:flex-start"><div><strong>${r[0]}</strong><small style="line-height:1.45">${r[1]}</small>${r[2]?`<small style="color:var(--gr);font-weight:600;margin-top:4px">✓ ${r[2]}</small>`:''}</div></div>`).join('')}</div>
+ <p class="role" style="font-size:13px;padding:0 4px;margin-top:10px;line-height:1.5">Resumo feito a partir da ata. Em caso de divergência, vale o PDF original.</p>`)}
+
+async function dlAta(){try{const r=await fetch(ATA_URL);if(!r.ok)throw 0;await saveFile('ata-assembleia-instalacao-via-park-sul.pdf',await r.blob(),'Ata baixada')}catch(e){toast('Não foi possível baixar. Use "Abrir PDF original".')}}
+
+/* ---------- MENSAGENS INDIVIDUAIS ---------- */
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RES=[{u:'001',share:true,n:'Juliana das Neves',tel:'61900000001',mail:'juliana@exemplo.com'},{u:'101',share:true,n:'Ana',tel:'61900000101',mail:'ana@exemplo.com'},{u:'102',share:true,n:'Emilly Pereira',tel:'61900000102',mail:'emilly@exemplo.com'},{u:'103',share:true,n:'Gustavo da Rocha',tel:'61900000103',mail:'gustavo@exemplo.com'},{u:'104',n:'Patrícia Lopes',tel:'61900000104',mail:'patricia@exemplo.com'},{u:'201',share:true,n:'Maria Simone Lima',tel:'61900000201',mail:'maria@exemplo.com'},{u:'202',n:'Leandro Nunes',tel:'61900000202',mail:'leandro@exemplo.com'},{u:'203',share:true,n:'Thaina de Araujo',tel:'61900000203',mail:'thaina@exemplo.com'},{u:'204',share:true,n:'Marciel Dias',tel:'61900000204',mail:'marciel@exemplo.com'}];
+const SIN={n:'Rafael',tel:'61900000000',mail:'sindico@exemplo.com'};
+const fmtTel=t=>!t?'—':t.length>=11?`(${t.slice(0,2)}) ${t.slice(2,7)}-${t.slice(7,11)}`:`(${t.slice(0,2)}) ${t.slice(2,6)}-${t.slice(6)}`;
+const avt=(p,s=42)=>p.photo?`<img src="${p.photo}" alt="Foto de ${esc(p.n)}" style="flex:none;width:${s}px;height:${s}px;border-radius:50%;object-fit:cover">`:`<span style="flex:none;width:${s}px;height:${s}px;border-radius:50%;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${Math.round(s*.4)}px">${esc(p.n[0])}</span>`;
+const MSG={
+'101':[{f:'s',t:'Olá, Ana! A cota de janeiro vence no dia 10. Pagando em dia você tem R$ 20,00 de desconto.',w:'08/01 09:12',r:false}],
+'102':[{f:'s',t:'Emilly, o conserto do portão será na sexta pela manhã.',w:'07/01 16:40',r:true},{f:'m',t:'Obrigada pelo aviso! Vou deixar o carro fora da garagem.',w:'07/01 17:05',r:false}],
+'103':[{f:'s',t:'Olá, Gustavo! O balancete de janeiro já está disponível para a conferência do conselho.',w:'09/01 10:00',r:false}],
+'203':[{f:'m',t:'Bom dia! Podemos conversar sobre a limpeza das calhas?',w:'09/01 08:30',r:false}]};
+const unreadM=()=>role==='sindico'?Object.values(MSG).flat().filter(m=>m.f==='m'&&!m.r).length:(MSG[myU()]||[]).filter(m=>m.f==='s'&&!m.r).length;
+const dot=n=>n?`<span class="badge" style="background:var(--blue);color:#fff">${n}</span>`:'';
+function msgCard(){const L=MSG[myU()]||[],last=L[L.length-1];return `<div class="card" style="margin-top:12px"><button class="item" data-v="msg">${ic('mail','var(--blue)',32)}<div><strong>Mensagens do síndico</strong><small style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last?esc(last.t):'Sem mensagens'}</small></div>${dot(unreadM())}${ic('chev','var(--mu)',18)}</button></div>`}
+function morList(){fromCtt=false;shell(hd('Moradores','home',nb('Convidar','conv'))+`<div class="card">${RES.map(r=>{const L=MSG[r.u]||[],last=L[L.length-1],un=L.filter(m=>m.f==='m'&&!m.r).length;return `<button class="item" data-v="chat:${r.u}">${avt(r)}<div><strong>Apto ${r.u} • ${r.n}</strong><small style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last?esc((last.f==='s'?'Você: ':'')+last.t):'Sem mensagens'}</small></div>${dot(un)}${ic('chev','var(--mu)',18)}</button>`}).join('')}</div><p class="role" style="font-size:13px;padding:0 4px;margin-top:10px;line-height:1.5">Cada morador tem uma conversa separada e privada com o síndico.</p>`)}
+function chat(u){const me=role==='sindico'?'s':'m',L=MSG[u]||(MSG[u]=[]),r=RES.find(x=>x.u===u);L.forEach(m=>{if(m.f!==me)m.r=true});
+ shell(hd(role==='sindico'?`Apto ${u} • ${r.n}`:'Síndico Rafael',role==='sindico'?'mor':'home',role==='sindico'?`<button class="lk" data-v="res:${u}" style="font-weight:700">Ficha</button>`:'')+`<div style="display:flex;flex-direction:column;gap:8px;min-height:40vh">${L.length?L.map(m=>`<div style="align-self:${m.f===me?'flex-end':'flex-start'};max-width:82%;background:${m.f===me?'var(--bk)':'var(--card)'};color:${m.f===me?'#fff':'var(--tx)'};border:1px solid var(--bd);border-radius:16px;padding:10px 14px;line-height:1.4">${esc(m.t)}<div style="font-size:11px;opacity:.65;margin-top:4px;text-align:right">${m.w}</div></div>`).join(''):'<p class="role" style="text-align:center;margin-top:40px">Nenhuma mensagem ainda.</p>'}</div>
+ <div style="display:flex;gap:8px;margin-top:14px;position:sticky;bottom:84px;background:var(--app);padding:8px 0"><textarea id="mi" class="in" rows="1" placeholder="Escreva uma mensagem" style="margin:0;flex:1"></textarea><button class="go" data-act="send" style="width:auto;margin:0;padding:0 18px;height:46px;font-size:15px">Enviar</button></div>`);
+ window.scrollTo(0,document.body.scrollHeight)}
+document.addEventListener('keydown',e=>{if(e.target.id==='mi'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();act('send')}});
+
+/* ---------- FOTO E CONTATO ---------- */
+function contactCard(p){const t=p.tel;return `<div class="card panel" style="margin-top:0"><div class="row"><span style="color:var(--mu)">Telefone</span><b>${fmtTel(t)}</b></div><div class="row" style="margin-top:10px;gap:12px"><span style="color:var(--mu)">E-mail</span><b style="overflow:hidden;text-overflow:ellipsis">${esc(p.mail||'—')}</b></div>${t?`<div style="display:flex;gap:8px;margin-top:14px"><a class="wide" href="tel:+55${t}" style="flex:1;margin:0;text-decoration:none;color:inherit">Ligar</a><a class="wide" href="https://wa.me/55${t}" target="_blank" rel="noopener" style="flex:1;margin:0;text-decoration:none;color:inherit">WhatsApp</a></div>`:''}</div>`}
+function resView(u){const r=RES.find(x=>x.u===u);shell(hd('Ficha do morador',fromCtt?'ctt':'chat:'+u)+`<div style="display:flex;flex-direction:column;align-items:center;margin-bottom:14px">${avt(r,96)}<h2 style="margin-top:10px">${esc(r.n)}</h2><div class="role" style="font-size:16px">Apartamento ${u}</div></div>${contactCard(r)}<button class="go" data-v="chat:${u}" style="${dk}">Enviar mensagem pelo app</button>`)}
+function pickPhoto(f,p){if(!f)return;if(!f.type.startsWith('image/'))return toast('Escolha uma imagem');const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);p.photo=c.toDataURL('image/jpeg',.8);toast('Foto atualizada');profile()};im.onerror=()=>toast('Imagem inválida');im.src=r.result};r.readAsDataURL(f)}
+
+/* ---------- CONTATOS DOS MORADORES ---------- */
+let fromCtt=false;
+P.phone='<path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/>';
+P.chatb='<path d="M21 12a8 8 0 01-11.8 7L3 20l1.2-5A8 8 0 1121 12z"/>';
+function contactsCard(){const ph=RES.filter(r=>r.photo),show=(ph.length?ph:RES).slice(0,5);
+ return `<div class="card" style="margin-top:12px"><button class="item" data-v="ctt"><span style="flex:none;display:flex">${show.map((r,i)=>`<span style="margin-left:${i?-12:0}px;border:2px solid var(--card);border-radius:50%;display:flex">${avt(r,38)}</span>`).join('')}</span><div><strong>Contatos dos moradores</strong><small>${RES.length} unidades \u2022 foto, telefone e WhatsApp</small></div>${ic('chev','var(--mu)',18)}</button></div>`}
+const cb=(h,i,l,ext,u)=>{const st='width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);background:var(--app);display:flex;align-items:center;justify-content:center;color:var(--blue);text-decoration:none';return h?`<a href="${h}"${ext?' target="_blank" rel="noopener"':''} aria-label="${esc(l)}" style="${st}">${ic(i,'currentColor',18)}</a>`:`<button data-v="chat:${u}" aria-label="${esc(l)}" style="${st}">${ic(i,'currentColor',18)}</button>`};
+function contacts(){fromCtt=true;
+ shell(hd('Contatos','home')+`<input id="cq" class="in" placeholder="Buscar por nome ou apartamento" aria-label="Buscar morador" style="margin-top:0"><div class="ctt">${RES.map(r=>`<div class="card cc" data-s="${esc((r.n+' '+r.u).toLowerCase())}"><button data-v="res:${r.u}" style="background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:0;color:inherit">${avt(r,72)}<strong style="font-size:15px">${esc(r.n)}</strong><small style="color:var(--mu)">Apto ${r.u}</small></button><div style="display:flex;justify-content:center;gap:10px;margin-top:12px">${r.tel?cb('tel:+55'+r.tel,'phone','Ligar para '+r.n)+cb('https://wa.me/55'+r.tel,'chatb','WhatsApp de '+r.n,1):''}${cb(null,'mail','Mensagem no app para '+r.n,0,r.u)}</div></div>`).join('')}</div>`);
+ $('cq').oninput=e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.cc').forEach(c=>c.style.display=c.dataset.s.includes(q)?'':'none')}}
+
+/* ---------- CONTATOS PARA OS MORADORES (VIZINHOS) ---------- */
+const nbrs=()=>RES.filter(r=>r.u!==myU());
+function neighborsCard(){const l=nbrs();return `<div class="card" style="margin-top:12px"><button class="item" data-v="viz"><span style="flex:none;display:flex">${l.slice(0,5).map((r,i)=>`<span style="margin-left:${i?-12:0}px;border:2px solid var(--card);border-radius:50%;display:flex">${avt(r,38)}</span>`).join('')}</span><div><strong>Contatos dos vizinhos</strong><small>${l.length} moradores \u2022 telefone e WhatsApp</small></div>${ic('chev','var(--mu)',18)}</button></div>`}
+function neighbors(){const l=nbrs(),hid=RES.filter(r=>r.u!=='101'&&!r.share).length;
+ shell(hd('Contatos','home')+`<h3 style="margin-top:0">Administra\u00e7\u00e3o</h3><div class="card" style="padding:14px"><div style="display:flex;align-items:center;gap:12px">${avt(SIN,52)}<div style="flex:1"><strong>${esc(SIN.n)}</strong><small style="display:block;color:var(--mu)">S\u00edndico</small></div><div style="display:flex;gap:8px">${cb('tel:+55'+SIN.tel,'phone','Ligar para o s\u00edndico')}${cb('https://wa.me/55'+SIN.tel,'chatb','WhatsApp do s\u00edndico',1)}${cb(null,'mail','Mensagem no app para o s\u00edndico',0,'101').replace('data-v="chat:101"','data-v="msg"')}</div></div></div>
+ <h3>Vizinhos</h3><input id="cq" class="in" placeholder="Buscar por nome ou apartamento" aria-label="Buscar vizinho" style="margin-top:0"><div class="ctt">${l.map(r=>`<div class="card cc" data-s="${esc((r.n+' '+r.u).toLowerCase())}"><div style="display:flex;flex-direction:column;align-items:center;gap:6px">${avt(r,72)}<strong style="font-size:15px">${esc(r.n)}</strong><small style="color:var(--mu)">Apto ${r.u}</small></div><div style="display:flex;justify-content:center;gap:10px;margin-top:12px">${cb('tel:+55'+r.tel,'phone','Ligar para '+r.n)}${cb('https://wa.me/55'+r.tel,'chatb','WhatsApp de '+r.n,1)}</div></div>`).join('')}</div>
+ <p class="role" style="font-size:13px;padding:0 4px;margin-top:12px;line-height:1.5">Use os contatos apenas para assuntos do condom\u00ednio.</p>`);
+ $('cq').oninput=e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.cc').forEach(c=>c.style.display=c.dataset.s.includes(q)?'':'none')}}
+
+/* ---------- TERMOS DE USO ---------- */
+let acc=false,accDraft=false;
+const TERMS=[["Quem somos e para que serve o aplicativo", ["O aplicativo Via Park Sul é uma ferramenta de comunicação e gestão do Condomínio Via Park Sul, localizado na Quadra 1, Lote 02, MR 06, Setor Sul, Planaltina/GO, administrado pelo síndico eleito na Assembleia Geral de Instalação de 21/11/2026.", "O aplicativo não substitui a Convenção de Condomínio, o Regimento Interno nem as decisões de assembleia, que sempre prevalecem."]], ["Quem pode usar", ["Podem usar o aplicativo os moradores e proprietários das unidades, o síndico e os membros do conselho, mediante convite do síndico.", "A conta é pessoal e intransferível, vinculada a uma unidade. Cada pessoa é responsável por manter sua senha em sigilo e por tudo o que for feito com a sua conta."]], ["O que o aplicativo oferece", ["\u2022 Comunicados da administração e documentos do condomínio, como atas.", "\u2022 Registro e acompanhamento de ocorrências.", "\u2022 Mensagens individuais entre o morador e o síndico.", "\u2022 Consulta de faturas e pagamentos da cota condominial.", "\u2022 Contatos dos moradores e da administração.", "\u2022 Extrato, contratos e relatórios financeiros, disponíveis apenas ao síndico e ao conselho."]], ["Deveres do usuário", ["\u2022 Informar dados verdadeiros e mantê-los atualizados.", "\u2022 Usar o aplicativo com respeito aos demais moradores e à administração.", "\u2022 Usar os contatos dos vizinhos somente para assuntos do condomínio. É proibido usá-los para propaganda, venda, cobrança alheia, assédio ou qualquer finalidade comercial.", "\u2022 Não divulgar fora do condomínio documentos, mensagens, fotos ou dados de outras pessoas.", "\u2022 Não tentar acessar áreas ou informações restritas a outros perfis."]], ["Mensagens e ocorrências", ["As conversas são individuais: ficam visíveis apenas para o morador da unidade e para o síndico. O registro é mantido como histórico do condomínio.", "O aplicativo não é canal de emergência. Em caso de risco, ligue para os serviços de emergência (Polícia 190, Bombeiros 193, SAMU 192).", "Quando a Convenção ou a lei exigirem comunicação formal, a mensagem pelo aplicativo não a substitui."]], ["Faturas e pagamentos", ["Os valores seguem o que foi aprovado em assembleia: cota de R$ 150,00, com desconto de pontualidade (R$ 130,00 se paga até o vencimento, todo dia 10). Em caso de atraso, cobra-se o valor integral com multa de 2% e juros de 1%, conforme a ata.", "As informações exibidas no aplicativo são informativas. Em caso de divergência, prevalecem o boleto ou o comprovante emitido pela instituição financeira. O pagamento é processado por instituição financeira ou provedor de pagamentos contratado pelo condomínio."]], ["Dados pessoais (LGPD)", ["O controlador dos dados é o Condomínio Via Park Sul, representado pelo síndico. O CNPJ será informado após o registro do condomínio, previsto para janeiro de 2027.", "Dados tratados: nome, unidade, e-mail, telefone, foto, mensagens, ocorrências, faturas e pagamentos, e registros de acesso.", "Finalidades: administrar o condomínio, comunicar-se com os moradores, emitir e conferir cobranças, manter a segurança do aplicativo e cumprir obrigações legais e deliberações de assembleia.", "Bases legais: cumprimento de obrigação legal e de deliberação de assembleia, execução das obrigações da vida condominial e legítimo interesse do condomínio. A foto de perfil é opcional."]], ["Quem vê os seus dados", ["\u2022 Nome, foto, unidade e telefone: visíveis aos demais moradores e à administração, para contato sobre assuntos do condomínio.", "\u2022 E-mail: visível apenas ao síndico.", "\u2022 Mensagens e ocorrências: visíveis ao próprio morador e ao síndico. Faturas: também ao conselho, para a fiscalização financeira.", "\u2022 Dados financeiros do condomínio: síndico e conselho.", "Prestadores que ajudam a operar o aplicativo (como hospedagem, banco e contabilidade) atuam em nome do condomínio, sob dever de sigilo. O condomínio não vende dados pessoais."]], ["Seus direitos", ["Você pode pedir confirmação do tratamento, acesso, correção, eliminação quando cabível, portabilidade, informações sobre compartilhamento e a revogação de consentimento, nos termos da Lei nº 13.709/2018.", "Faça o pedido por mensagem ao síndico pelo próprio aplicativo. Os dados são mantidos enquanto durar o vínculo com o condomínio e pelos prazos exigidos em lei."]], ["Segurança", ["O condomínio adota medidas como acesso por login, separação de permissões por perfil e conexão protegida. Nenhum sistema é totalmente imune a falhas. Se houver incidente que possa causar risco relevante, os afetados serão avisados."]], ["Alterações e foro", ["Estes termos poderão ser atualizados. Mudanças relevantes serão comunicadas pelo aplicativo, e o uso continuado depois do aviso indica concordância.", "Fica eleito o foro da comarca de Planaltina/GO para resolver questões relacionadas a estes termos."]]];
+function termsHtml(){return `<p class="role" style="font-size:13px;margin:0 4px 8px">Vers\u00e3o 1.0 \u2022 Condom\u00ednio Via Park Sul</p>${TERMS.map((s,i)=>`<details style="border-bottom:1px solid var(--bd);padding:12px 4px"${i?'':' open'}><summary style="font-weight:700;cursor:pointer">${i+1}. ${esc(s[0])}</summary>${s[1].map(x=>`<p style="margin:8px 0;line-height:1.55">${esc(x)}</p>`).join('')}</details>`).join('')}<p class="role" style="font-size:12px;padding:0 4px;margin-top:14px;line-height:1.5">Termos sujeitos \u00e0 aprova\u00e7\u00e3o da assembleia do condom\u00ednio.</p>`}
+function termsView(){
+ if(role)return shell(hd('Termos de uso','perf')+termsHtml());
+ app.className='app';
+ app.innerHTML=`<header><div class="brand">${logo(36)}VIA PARK SUL</div></header><main><div style="display:flex;align-items:center;gap:10px;margin:0 4px 14px"><button class="ib" data-act="tologin" aria-label="Voltar ao login" style="color:var(--tx);transform:rotate(180deg)">${ic('arr','currentColor',24)}</button><h1 style="font-size:26px">Termos de uso</h1></div>${termsHtml()}<button class="go" data-act="tologin" style="${dk}">Voltar ao login</button></main>`;
+}
+
+/* ---------- CONVITES ---------- */
+const INV=[];let pendingInv=null;
+const invUrl=tok=>location.href.split('#')[0]+'#convite-'+tok;
+const rnd=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(36).padStart(2,'0')).join('');
+const invSt=i=>i.st==='pendente'&&i.exp<Date.now()?'expirado':i.st;
+const invMsg=i=>`Olá! Você foi convidado(a) para o app do Condomínio Via Park Sul (Apto ${i.u}). Crie sua conta pelo link: ${invUrl(i.tok)} (válido até ${new Date(i.exp).toLocaleDateString('pt-BR')})`;
+function conv(){const l=INV.slice().reverse();
+ shell(hd('Convidar morador','mor')+`<div class="card panel" style="margin-top:0"><label>Unidade<select id="cu" class="in">${RES.map(r=>`<option value="${r.u}">Apto ${r.u}</option>`).join('')}</select></label><label>Tipo de acesso<select id="cr" class="in"><option value="morador">Morador</option><option value="conselho">Conselho</option></select></label><label>E-mail do convidado (opcional)<input id="ce" class="in" type="email" placeholder="Se preenchido, só esse e-mail poderá usar o link"></label><label>Validade<select id="cd" class="in"><option value="7">7 dias</option><option value="3">3 dias</option><option value="15">15 dias</option></select></label><button class="go" data-act="mkinv" style="margin-top:0;${dk}">Gerar link de convite</button></div>
+ <h3>Convites</h3>${l.length?`<div class="card">${l.map(i=>{const s=invSt(i),c=s==='pendente'?'var(--or)':s==='usado'?'var(--gr)':'var(--mu)';return `<div class="item" style="cursor:default;flex-wrap:wrap"><div><strong>Apto ${i.u} • ${i.role==='conselho'?'Conselho':'Morador'}</strong><small>Válido até ${new Date(i.exp).toLocaleDateString('pt-BR')}${i.email?' • '+esc(i.email):''}</small></div><b style="color:${c};font-size:13px">${s[0].toUpperCase()+s.slice(1)}</b>${s==='pendente'?`<div style="display:flex;gap:8px;width:100%;margin-top:8px"><button class="wide" data-act="cp" data-val="${i.id}" style="flex:1;margin:0;height:38px;font-size:14px">Copiar link</button><a class="wide" href="https://wa.me/?text=${encodeURIComponent(invMsg(i))}" target="_blank" rel="noopener" style="flex:1;margin:0;height:38px;font-size:14px;text-decoration:none;color:inherit">WhatsApp</a><button class="wide" data-act="rv" data-val="${i.id}" style="width:auto;margin:0;height:38px;padding:0 14px;font-size:14px;color:var(--rd)">Revogar</button></div>`:''}</div>`}).join('')}</div>`:'<p class="role" style="font-size:14px;padding:0 4px">Nenhum convite criado ainda.</p>'}
+ <p class="role" style="font-size:13px;padding:0 4px;margin-top:12px;line-height:1.5">Cada link vale para uma única pessoa e perde a validade depois de usado. Envie só para quem você quer convidar.</p>`)}
+function inviteView(tok){pendingInv=tok;const u=tok.split('-')[0],r=RES.find(x=>x.u===u),iv=INV.find(i=>i.tok===tok),bad=!r||(iv&&invSt(iv)!=='pendente');
+ app.className='app lg';
+ app.innerHTML=`<div class="login">${logo(80,'#0b0b0c')}<div class="t" style="font-size:24px">VIA PARK SUL</div><div class="s">${bad?'Convite indisponível':'Você foi convidado(a)'}</div><div class="lc">`+(bad?`<h2>Link inválido</h2><p>Este convite expirou, já foi usado ou foi cancelado. Peça um novo link ao síndico.</p><button class="go" data-act="tologin" style="margin-top:0">Ir para o login</button>`:
+ `<h2>Criar conta</h2><p>Apartamento ${esc(u)}${iv&&iv.role==='conselho'?' • Conselho':''}</p>
+ <label class="f">${ic('user','#9aa1ad',22)}<input id="rn" placeholder="Nome completo" autocomplete="name"></label>
+ <label class="f">${ic('mail','#9aa1ad',22)}<input id="re" type="email" placeholder="E-mail" autocomplete="email" value="${iv&&iv.email?esc(iv.email):''}" ${iv&&iv.email?'readonly':''}></label>
+ <label class="f">${ic('phone','#9aa1ad',22)}<input id="rt" inputmode="tel" placeholder="Celular com DDD (opcional)"></label>
+ <label class="f">${ic('lock','#9aa1ad',22)}<input id="rp" type="password" placeholder="Senha (mínimo 8 caracteres)" autocomplete="new-password"></label>
+ <label class="f">${ic('lock','#9aa1ad',22)}<input id="rq" type="password" placeholder="Repita a senha" autocomplete="new-password"></label>
+ <div style="display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:13px;color:#cfd2d8;margin-top:4px"><label style="display:flex;gap:8px;align-items:center;color:#cfd2d8;font-size:13px;margin:0"><input id="ac" type="checkbox" ${acc||accDraft?'checked':''}> Li e aceito os</label><button class="fg" data-act="terms0" style="font-size:13px">Termos de Uso e a Política de Privacidade</button></div>
+ <p class="err" id="err"></p><button class="go" data-act="reg" style="margin-top:6px">Criar minha conta</button>`)+`</div></div>`}
+function register(){const n=$('rn').value.trim(),m=$('re').value.trim(),tl=$('rt').value.replace(/\D/g,''),p=$('rp').value,q=$('rq').value,er=x=>{$('err').textContent=x};
+ if(n.length<3)return er('Informe seu nome completo.');
+ if(!/^\S+@\S+\.\S+$/.test(m))return er('E-mail inválido.');
+ if(tl&&(tl.length<10||tl.length>11))return er('Celular inválido: use DDD + número.');
+ if(p.length<8)return er('A senha precisa ter ao menos 8 caracteres.');
+ if(p!==q)return er('As senhas não conferem.');
+ if(!$('ac').checked)return er('Aceite os Termos de Uso para continuar.');
+ const u=pendingInv.split('-')[0],r=RES.find(x=>x.u===u),iv=INV.find(i=>i.tok===pendingInv);
+ Object.assign(r,{n,mail:m,tel:tl});if(iv)iv.st='usado';acc=true;pendingInv=null;
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ app.innerHTML=`<div class="login">${logo(80,'#0b0b0c')}<div class="t" style="font-size:24px">VIA PARK SUL</div><div class="s">Tudo certo!</div><div class="lc"><h2>Conta criada</h2><p>Seu acesso ao Apartamento ${esc(u)} está pronto. Entre com o e-mail e a senha que você cadastrou.</p><button class="go" data-act="tologin" style="margin-top:0">Ir para o login</button><p class="role" style="font-size:12px;color:#9aa1ad;margin:12px 0 0">Demonstração: a conta vale só nesta sessão.</p></div></div>`}
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#convite-'))inviteView(location.hash.slice(9))});
+
+/* ---------- CONSELHO (SÓ FINANÇAS) ---------- */
+const CONF={'2027-01Maria':{st:'conferido',d:'10/01/2027'}};
+const MBR=[{k:'Gustavo',n:'Gustavo Souza da Rocha',u:'103'},{k:'Maria',n:'Maria Simone Lima',u:'201'},{k:'Igor',n:'Igor da Silva Serafim',u:'204'}];
+let COUNCIL_END='2028-11-21';
+const cActive=()=>COUNCIL_END>=new Date().toISOString().slice(0,10);
+const dmy=s=>s.split('-').reverse().join('/');
+const stBadge=s=>{const m={conferido:['Conferido','var(--gr)','rgba(30,123,58,.15)'],ressalva:['Com ressalva','var(--or)','var(--orbg)'],pendente:['Pendente','var(--mu)','var(--chip)']}[s];return `<span class="badge" style="background:${m[2]};color:${m[1]}">${m[0]}</span>`};
+const myU=()=>role==='conselho'?'103':'101';
+const councilCard=()=>`<div class="card" style="margin-top:12px"><button class="item" data-go="cons">${ic('fin','var(--blue)',32)}<div><strong>Finanças do conselho</strong><small>Extrato, balancete e parecer</small></div>${ic('chev','var(--mu)',18)}</button></div>`;
+function expired(){shell(hd('Conselho',null)+`<div class="card panel" style="margin-top:0"><h2>Acesso às finanças encerrado</h2><p style="color:var(--mu);line-height:1.5;margin:8px 0 0">O mandato do conselho terminou em ${dmy(COUNCIL_END)}. Você continua com o acesso normal de morador. Para renovar, fale com o síndico.</p></div>`)}
+function reviewsCard(){const n=MBR.filter(m=>CONF[MONTH+m.k]&&CONF[MONTH+m.k].st==='conferido').length;
+ return `<h3>Parecer do conselho</h3><div class="card">${MBR.map(m=>{const c=CONF[MONTH+m.k];return `<div class="item" style="cursor:default"><div><strong>${m.n}</strong><small>Apto ${m.u}${c?' • '+c.d:''}</small></div>${stBadge(c?c.st:'pendente')}</div>`}).join('')}</div><p class="role" style="font-size:13px;padding:0 4px;margin:8px 0 0">${n} de ${MBR.length} conselheiros conferiram o balancete.</p>
+ <div class="card panel" style="margin-top:10px"><div class="row"><span>Acesso às finanças até</span><b>${dmy(COUNCIL_END)}</b></div>${role==='sindico'?`<div style="display:flex;gap:8px;margin-top:10px"><input id="ce2" type="date" class="in" value="${COUNCIL_END}" style="margin:0;flex:1"><button class="go" data-act="cend" style="width:auto;margin:0;padding:0 16px;height:46px;font-size:15px;${dk}">Salvar</button></div><p class="role" style="font-size:12px;margin:8px 0 0">Mandato conforme a ata: 21/11/2026 a 21/11/2028.</p>`:''}</div>`}
+function council(){if(role==='conselho'&&!cActive())return expired();
+ const b=bal(),mine=CONF[MONTH+'Gustavo'],k=[['coin',G,brl(b.c),'Receitas'],['bars','var(--rd)',brl(b.x),'Despesas'],['trend',T,brl(b.res),'Resultado'],['bld',B,brl(b.fim),'Sobra de caixa']];
+ shell(greet('Gustavo','Conselho • finanças')+`<div class="kpis">${k.map(i=>`<div class="card kpi">${ic(i[0],i[1],36)}<div><b>${i[2]}</b><span>${i[3]}</span></div></div>`).join('')}</div>
+ <h3>Seu parecer</h3><div class="card panel" style="margin-top:0">${mine?`<div class="row" style="margin-bottom:12px"><span>${mLabel(MONTH)} • ${mine.d}</span>${stBadge(mine.st)}</div>`:'<p class="role" style="font-size:14px;margin:0 0 12px">Você ainda não registrou parecer para ${mLabel(MONTH).toLowerCase()}.</p>'}<div style="display:flex;gap:8px"><button class="go" data-act="conf" data-val="conferido" style="margin:0;flex:1;height:44px;font-size:15px;${dk}">Marcar como conferido</button><button class="wide" data-act="conf" data-val="ressalva" style="margin:0;flex:1;height:44px">Com ressalva</button></div></div>
+ ${reviewsCard()}
+ <h3>Acesso rápido</h3>`+quick([['Extrato','fin',B,'fin'],['Balancete','doc',G,'rel'],['Contratos','rec',O,'rel']],'q3')+`<p class="role" style="font-size:13px;padding:0 4px;margin-top:12px;line-height:1.5">O conselho acompanha e confere as finanças. Os lançamentos são feitos pelo síndico.</p>`)}
+
+/* ---------- MÊS SELECIONADO ---------- */
+const MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const mLabel=m=>MN[+m.slice(5)-1]+'/'+m.slice(0,4);
+const MONTHS=Array.from({length:12},(_,i)=>'2027-'+p2(i+1));
+const prevM=m=>{const d=new Date(+m.slice(0,4),+m.slice(5)-2,1);return d.getFullYear()+'-'+p2(d.getMonth()+1)};
+const periodo=m=>{const y=+m.slice(0,4),mo=+m.slice(5),l=new Date(y,mo,0).getDate();return `01/${p2(mo)}/${y} a ${l}/${p2(mo)}/${y}`};
+const monthSel=()=>`<select id="mm" aria-label="Mês de referência" style="min-width:130px">${MONTHS.map(m=>`<option value="${m}"${m===MONTH?' selected':''}>${mLabel(m)}</option>`).join('')}</select>`;
+const bindMM=fn=>{const s=$('mm');if(s)s.onchange=e=>{MONTH=e.target.value;fn()}};
+
+/* ---------- SENHA ---------- */
+const remembered=()=>{try{return localStorage.getItem('vps_email')||''}catch(e){return ''}};
+const pwCard=()=>`<h3>Senha</h3><div class="card panel" style="margin-top:0"><label>Senha atual<input id="pa" class="in" type="password" autocomplete="current-password"></label><label>Nova senha<input id="pn1" class="in" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres, com letras e números" oninput="pwMeter(this.value)"></label><div style="height:6px;border-radius:3px;background:var(--chip);margin:-6px 0 6px;overflow:hidden"><div id="pm2" style="height:100%;width:0;transition:width .2s,background .2s"></div></div><small id="pm3" style="color:var(--mu)">Use uma senha que você não usa em outros lugares.</small><label style="display:block;margin-top:12px">Repita a nova senha<input id="pn2" class="in" type="password" autocomplete="new-password"></label><button class="go" data-act="savepw" style="margin-top:0;${dk}">Salvar senha</button></div>`;
+function pwMeter(v){const sc=(v.length>=8)+(/[a-z]/.test(v)&&/[A-Z]/.test(v))+/\d/.test(v)+/[^A-Za-z0-9]/.test(v)+(v.length>=12),bar=document.getElementById('pm2'),tx=document.getElementById('pm3');if(!bar)return;const L=[['Muito fraca','var(--rd)'],['Fraca','var(--rd)'],['Média','var(--or)'],['Boa','var(--gr)'],['Forte','var(--gr)'],['Muito forte','var(--gr)']][v?sc:0];bar.style.width=v?Math.max(12,sc*20)+'%':'0';bar.style.background=L[1];tx.textContent=v?'Força da senha: '+L[0]:'Use uma senha que você não usa em outros lugares.'}
+
+/* ---------- EVENTOS ---------- */
+const tt=document.getElementById('toast');let h;
+function toast(m){tt.textContent=m;tt.classList.add('s');clearTimeout(h);h=setTimeout(()=>tt.classList.remove('s'),1600)}
+document.addEventListener('click',e=>{
+ const r=e.target.closest('[data-r]'),g=e.target.closest('[data-go]'),t=e.target.closest('[data-t]');
+ if(r){const c=document.getElementById('ac');if(!acc&&!(c&&c.checked))return toast('Aceite os Termos de Uso para continuar');acc=true;return start(r.dataset.r)}
+ const a=e.target.closest('[data-act]'),v=e.target.closest('[data-v]');
+ if(a)return act(a.dataset.act,a.dataset.val);
+ if(v)return go(v.dataset.v);
+ if(g){tab=g.dataset.go;sub=null;return home()}
+ if(e.target.closest('[data-out]')){role=null;eye=false;return loginView()}
+ if(t)toast(t.dataset.t)});
+location.hash.startsWith('#convite-')?inviteView(location.hash.slice(9)):loginView();
+</script>
+</body>
+</html>
